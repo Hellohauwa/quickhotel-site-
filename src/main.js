@@ -8,6 +8,7 @@ const WHATSAPP = "2349069315982";
 const DEMO_PASSWORD = "QuickHotelDemo1";
 
 const DESIGNS = [
+  { key: "showcase", name: "Showcase", note: "Your colour beside a full-height photo, with big room pictures." },
   { key: "modern", name: "Modern", note: "Bold opening picture with the booking form on top." },
   { key: "classic", name: "Classic", note: "Calm and traditional, with rooms as cards." },
   { key: "minimal", name: "Minimal", note: "Words first. Fast, even on a slow connection." },
