@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuickHotel: hotel management software you can try before you buy</title>
+    <meta
+      name="description"
+      content="Front desk, bookings, bills, restaurant and bar till, housekeeping, stock and your hotel website in one system. Open the live demo and try it now."
+    />
+    <meta property="og:title" content="QuickHotel: run your whole hotel from one screen" />
+    <meta
+      property="og:description"
+      content="Try the live demo. Front desk, billing, restaurant and bar till, housekeeping, stock and a booking website for your hotel."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#101a33" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="brand" href="#" aria-label="QuickHotel home">
+          <span class="tag" aria-hidden="true"></span>QuickHotel
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a href="#demo">Live demo</a>
+          <a href="#designs">Website designs</a>
+          <a href="#inside">What's inside</a>
+          <a href="#packages">Packages</a>
+          <a href="#questions">Questions</a>
+        </nav>
+        <a class="btn btn-ink" href="#demo">Try the demo</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Opening -->
+      <section class="hero">
+        <div class="wrap hero-in">
+          <div class="hero-copy">
+            <h1>Run your whole hotel from one screen.</h1>
+            <p class="lede">
+              Bookings, check-in, bills, the restaurant and bar till, housekeeping, stock and your
+              hotel's own website. Set up for your hotel, with your name and colours on it.
+            </p>
+            <div class="actions">
+              <a class="btn btn-amber" href="#demo">Try the live demo</a>
+              <a class="btn btn-line" data-wa="Hello, I would like to know more about QuickHotel."
+                >Chat on WhatsApp</a
+              >
+            </div>
+            <p class="small">No sign-up. The demo is a real, working hotel with sample guests.</p>
+          </div>
+          <div class="rack" aria-label="Illustration of a room board">
+            <div class="rack-head">
+              <span>Room board</span>
+              <span id="rack-count"></span>
+            </div>
+            <div class="rack-grid" id="rack"></div>
+            <ul class="rack-key">
+              <li><i class="s-occupied"></i>Occupied</li>
+              <li><i class="s-arriving"></i>Arriving today</li>
+              <li><i class="s-clean"></i>Clean and free</li>
+              <li><i class="s-dirty"></i>Needs cleaning</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live demo -->
+      <section id="demo" class="band band-ink">
+        <div class="wrap">
+          <h2>Step inside a working hotel.</h2>
+          <p class="lede">
+            Pick a job and sign in as that member of staff. Take a booking, check a guest in, ring
+            up a meal. Nothing you do can break it: the demo goes back to its sample data every
+            night.
+          </p>
+          <div class="roles" id="roles"></div>
+          <p class="small">
+            The sign-in details are filled in for you. Press "Sign in" on the next page.
+          </p>
+        </div>
+      </section>
+
+      <!-- Website designs -->
+      <section id="designs" class="band">
+        <div class="wrap">
+          <h2>Your hotel's website comes with it.</h2>
+          <p class="lede">
+            Guests see your rooms and rates and book online, and every booking lands straight in
+            the front desk. Start from one of these designs. We fit it to your brand, your photos
+            and your words, so no two hotels look the same.
+          </p>
+          <div class="designs" id="design-list"></div>
+        </div>
+      </section>
+
+      <!-- What's inside -->
+      <section id="inside" class="band band-tint">
+        <div class="wrap">
+          <h2>What's inside.</h2>
+          <p class="lede">
+            You only switch on the parts your hotel needs. More can be added later without
+            starting again.
+          </p>
+          <div class="inside">
+            <div>
+              <h3>Every hotel gets</h3>
+              <dl class="parts" id="core"></dl>
+            </div>
+            <div>
+              <h3>Add what you need</h3>
+              <dl class="parts" id="extra"></dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Offline and install -->
+      <section class="band">
+        <div class="wrap two">
+          <div>
+            <h2>The till keeps selling when the internet drops.</h2>
+            <p>
+              When the network goes, your restaurant and bar staff carry on taking cash sales. Each
+              sale is kept safely on that device and sent to the system by itself, in order, as
+              soon as the connection is back.
+            </p>
+            <p class="small">
+              Bookings, check-in, room charges and reports need a connection, so two people can
+              never be given the same room.
+            </p>
+          </div>
+          <div>
+            <h2>It installs like an app.</h2>
+            <p>
+              Add QuickHotel to the home screen of a phone, a tablet or the front-desk computer. It
+              opens full screen under your hotel's name, and there is nothing to download from an app
+              store.
+            </p>
+            <p class="small">Works in the browser on Android, iPhone, Windows and Mac.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Packages -->
+      <section id="packages" class="band band-tint">
+        <div class="wrap">
+          <h2>Packages.</h2>
+          <p class="lede">
+            Each package is set up once for your hotel. Hosting and support are quoted with it. Ask
+            for today's price for the package that fits you.
+          </p>
+          <div class="packs" id="packs"></div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="band">
+        <div class="wrap">
+          <h2>From first chat to going live.</h2>
+          <ol class="steps">
+            <li>
+              <h3>Try the demo</h3>
+              <p>See every screen your staff would use, on your own phone or computer.</p>
+            </li>
+            <li>
+              <h3>Choose a package</h3>
+              <p>Tell us what your hotel has: rooms, restaurant, bar, hall, pool.</p>
+            </li>
+            <li>
+              <h3>Send us your details</h3>
+              <p>Room types and rates, your menu, your logo and photos, and who your staff are.</p>
+            </li>
+            <li>
+              <h3>We set it up and train your team</h3>
+              <p>Your hotel gets its own system, its own database and its own web address.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Questions -->
+      <section id="questions" class="band band-tint">
+        <div class="wrap narrow">
+          <h2>Questions hotels ask.</h2>
+          <div class="faq" id="faq"></div>
+        </div>
+      </section>
+
+      <!-- Enquiry -->
+      <section id="talk" class="band band-ink">
+        <div class="wrap two">
+          <div>
+            <h2>Tell us about your hotel.</h2>
+            <p class="lede">
+              Fill this in and it opens WhatsApp with your message ready to send. We reply with a
+              price and the next step.
+            </p>
+          </div>
+          <form class="form" id="enquiry">
+            <label>Your name<input name="name" required autocomplete="name" /></label>
+            <label>Hotel name<input name="hotel" required /></label>
+            <div class="form-two">
+              <label>Town or city<input name="city" /></label>
+              <label
+                >Number of rooms<input name="rooms" type="number" min="1" inputmode="numeric"
+              /></label>
+            </div>
+            <label
+              >Package
+              <select name="pack" id="pack-select"></select>
+            </label>
+            <label>Anything else we should know?<textarea name="note" rows="3"></textarea></label>
+            <button class="btn btn-amber" type="submit">Send on WhatsApp</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <div>
+          <a class="brand" href="#"><span class="tag" aria-hidden="true"></span>QuickHotel</a>
+          <p>Hotel management software by The Hawau Technologies Limited, Abuja.</p>
+        </div>
+        <nav aria-label="Footer">
+          <a href="#demo">Live demo</a>
+          <a href="#designs">Website designs</a>
+          <a href="#packages">Packages</a>
+          <a data-wa="Hello, I would like to know more about QuickHotel.">WhatsApp</a>
+          <a href="mailto:hellohauwa@gmail.com">hellohauwa@gmail.com</a>
+        </nav>
+      </div>
+      <div class="wrap foot-end">© <span id="year"></span> The Hawau Technologies Limited</div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
