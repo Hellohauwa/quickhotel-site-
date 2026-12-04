@@ -4,7 +4,7 @@ import "@fontsource-variable/instrument-sans";
 /* ------------------------------------------------------------------
    Everything you are likely to change is in this block.
 ------------------------------------------------------------------- */
-const DEMO = "https://hotel-management-hub-ruby.vercel.app";
+const DEMO = "https://demo.quickhotel.app";
 const WHATSAPP = "2349069315982";
 const DEMO_PASSWORD = "QuickHotelDemo1";
 
