@@ -1,5 +1,4 @@
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/plus-jakarta-sans";
 
 /* ------------------------------------------------------------------
    Everything you are likely to change is in this block.
@@ -8,26 +7,7 @@ const DEMO = "https://demo.quickhotel.app";
 const WHATSAPP = "2349069315982";
 const DEMO_PASSWORD = "QuickHotelDemo1";
 
-const ROLES = [
-  {
-    name: "Front desk",
-    email: "demo.frontdesk@quickhotel.app",
-    does: "Take a booking, check a guest in and out, print a bill and take payment.",
-  },
-  {
-    name: "Manager",
-    email: "demo.manager@quickhotel.app",
-    does: "See today's occupancy and takings, approve a discount, read the reports.",
-  },
-  {
-    name: "Restaurant and bar",
-    email: "demo.waiter@quickhotel.app",
-    does: "Open the till, take an order to a table, charge it to a room or take cash.",
-  },
-];
-
 const DESIGNS = [
-  { key: "signature", name: "Signature", note: "Full-photo opening, rooms to swipe through, dining and menu." },
   { key: "modern", name: "Modern", note: "Bold opening picture with the booking form on top." },
   { key: "classic", name: "Classic", note: "Calm and traditional, with rooms as cards." },
   { key: "minimal", name: "Minimal", note: "Words first. Fast, even on a slow connection." },
@@ -56,24 +36,30 @@ const EXTRA = [
 const PACKS = [
   {
     name: "Starter",
+    key: "starter",
+    price: "₦800,000",
     for: "Guest houses and small hotels that need the front desk in order.",
     has: ["Rooms, rates and reservations", "Check-in, check-out and guest bills", "Reports and staff logins", "Your hotel website with online booking"],
   },
   {
     name: "Standard",
+    key: "standard",
+    price: "₦1,700,000",
     for: "Hotels with a restaurant or bar and a store to control.",
     has: ["Everything in Starter", "Restaurant and bar till", "Stock and purchasing", "Housekeeping and maintenance", "Expenses and suppliers"],
     pick: true,
   },
   {
     name: "Full",
+    key: "full",
+    price: "₦3,000,000",
     for: "Hotels that want every department on one system.",
     has: ["Everything in Standard", "Staff records and payroll", "Events and halls", "Laundry, pool, gym and spa", "Company accounts for corporate guests"],
   },
 ];
 
 const FAQ = [
-  ["Can I really use the demo before paying anything?", "Yes. Pick a job above and sign in. It is the same system your hotel would get, filled with sample guests and bookings."],
+  ["Can I really use the demo before paying anything?", "Yes. Choose a package above and the demo opens straight away, with no sign-up. It is the same system your hotel would get, filled with sample guests and bookings."],
   ["Is our hotel's information kept separate from other hotels?", "Yes. Every hotel gets its own system, its own database and its own web address. Nothing is shared between hotels."],
   ["Do we need the internet?", "For most things, yes. The restaurant and bar till is the exception: it keeps taking cash sales when the internet drops and sends them when it is back."],
   ["What do staff use it on?", "Any phone, tablet or computer with a browser. You can also add it to the home screen so it opens like an app."],
@@ -128,17 +114,18 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   }, 2200);
 }
 
-/* Demo sign-ins */
-for (const r of ROLES) {
-  const link = `${DEMO}/auth#email=${encodeURIComponent(r.email)}&password=${encodeURIComponent(DEMO_PASSWORD)}`;
-  const card = el(
-    "article",
-    "role",
-    `<h3>${esc(r.name)}</h3><p>${esc(r.does)}</p>
-     <a class="btn btn-amber" href="${link}" target="_blank" rel="noopener">Enter as ${esc(r.name.toLowerCase())}</a>
-     <p class="creds">${esc(r.email)}<br />Password: ${esc(DEMO_PASSWORD)}</p>`,
+/* Demo: one doorway per package. The link signs the visitor in to that package's demo account. */
+const demoLink = (p) =>
+  `${DEMO}/auth#email=${encodeURIComponent(`demo.${p.key}@quickhotel.app`)}&password=${encodeURIComponent(DEMO_PASSWORD)}`;
+for (const p of PACKS) {
+  $("roles").appendChild(
+    el(
+      "article",
+      "role",
+      `<h3>${esc(p.name)}</h3><p class="price">${esc(p.price)}</p><p>${esc(p.for)}</p>
+       <a class="btn btn-amber" href="${demoLink(p)}" target="_blank" rel="noopener">Open the ${esc(p.name)} demo</a>`,
+    ),
   );
-  $("roles").appendChild(card);
 }
 
 /* Website designs: each preview is the real demo website, loaded when it scrolls into view. */
@@ -180,9 +167,11 @@ for (const p of PACKS) {
     el(
       "article",
       `pack${p.pick ? " pack-pick" : ""}`,
-      `${p.pick ? '<p class="pick">Our suggestion for most hotels</p>' : ""}<h3>${esc(p.name)}</h3><p class="pack-for">${esc(p.for)}</p>
+      `${p.pick ? '<p class="pick">Our suggestion for most hotels</p>' : ""}<h3>${esc(p.name)}</h3>
+       <p class="price">${esc(p.price)} <span>one-time set-up</span></p><p class="pack-for">${esc(p.for)}</p>
        <ul>${p.has.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
-       <a class="btn ${p.pick ? "btn-ink" : "btn-line-ink"}" href="${wa(`Hello, please send me the price for the QuickHotel ${p.name} package.`)}" target="_blank" rel="noopener">Ask for the ${esc(p.name)} price</a>`,
+       <a class="btn ${p.pick ? "btn-ink" : "btn-line-ink"}" href="${demoLink(p)}" target="_blank" rel="noopener">Open the ${esc(p.name)} demo</a>
+       <a class="link" href="${wa(`Hello, I am interested in the QuickHotel ${p.name} package (${p.price}).`)}" target="_blank" rel="noopener">Ask about ${esc(p.name)} on WhatsApp</a>`,
     ),
   );
   $("pack-select").appendChild(el("option", "", esc(p.name)));
@@ -203,7 +192,7 @@ $("enquiry").addEventListener("submit", (e) => {
     f.get("rooms") && `We have ${f.get("rooms")} rooms.`,
     `Package: ${f.get("pack")}.`,
     f.get("note"),
-    "Please send me the price and next steps for QuickHotel.",
+    "Please send me the next steps for QuickHotel.",
   ].filter(Boolean);
   window.open(wa(lines.join("\n")), "_blank", "noopener");
 });

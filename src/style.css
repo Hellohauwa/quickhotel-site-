@@ -8,8 +8,8 @@
   --soft: #4a5572;
   --amber: #ffb224;
   --green: #17865c;
-  --display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
-  --body: "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;
+  --display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --body: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -52,18 +52,18 @@ h3 {
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(2.5rem, 6.4vw, 4.75rem);
-  font-weight: 700;
-  line-height: 1;
+  font-size: clamp(2.3rem, 5.6vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.04;
 }
 h2 {
   font-size: clamp(1.9rem, 4vw, 3rem);
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.06;
 }
 h3 {
   font-size: 1.3rem;
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.2;
 }
 :focus-visible {
@@ -632,5 +632,29 @@ h3 {
   .foot-in {
     grid-template-columns: 1fr auto;
     align-items: end;
+  }
+}
+
+/* Prices */
+.price {
+  font: 800 1.9rem/1.1 var(--display);
+  letter-spacing: -0.02em;
+}
+.price span {
+  display: block;
+  margin-top: 0.3rem;
+  font: 500 0.9rem var(--body);
+  letter-spacing: 0;
+  color: var(--soft);
+}
+.role .price {
+  color: var(--amber);
+}
+.pack .link {
+  justify-self: start;
+}
+@media (min-width: 52rem) {
+  .designs {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
